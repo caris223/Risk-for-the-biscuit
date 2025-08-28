@@ -1,8 +1,8 @@
 extends Node2D
+@export var money_label: RichTextLabel 
+
 @onready var roulette_table: Control = $RouletteTable
 @onready var roulette_wheel: Node2D = $RouletteWheel
-@onready var money_label: RichTextLabel = $Money
-@onready var work_button: Button = $WorkButton
 
 enum {BET, ROLL, DETERMINE}
 var state = BET
@@ -10,12 +10,11 @@ var state = BET
 var bet_table:Dictionary
 var result
 func _ready() -> void:
+	roulette_table.money = money_label
 	money_label.value = 1000
 	roulette_wheel.end_roll.connect(_on_roulette_end)
 	roulette_wheel.start_roll.connect(_on_roulette_start)
-	work_button.pressed.connect(_on_work)
-func _on_work():
-	money_label.value += 1
+
 func _on_roulette_start():
 	roulette_table.set_disabled(true)
 	bet_table = roulette_table.bet_table
@@ -59,7 +58,7 @@ func caculate_bet_winnings(bet_type: String, bet_amount: int, result: int) -> in
 		# 从 "single_12" 这样的字符串中提取数字部分 "12"
 		var number_str = bet_type.substr(7) 
 		# 检查提取的部分是否为有效数字，并且是否与结果匹配
-		if number_str.is_valid_integer() and int(number_str) == result:
+		if int(number_str) == result:
 			return bet_amount * 36 # 赔率 35:1
 
 	# 定义红色数字，用于颜色判断

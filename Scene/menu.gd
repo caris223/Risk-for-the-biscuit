@@ -1,2 +1,12 @@
-extends Control
-@onready var restart: Button = %Restart
+extends CanvasLayer
+@onready var restart_button: Button = %Restart
+@onready var label: Label = %Label
+
+
+signal restart
+
+func show_message(message:String):
+	label.text = message
+
+func _ready() -> void:
+	restart_button.pressed.connect(func(): restart.emit())

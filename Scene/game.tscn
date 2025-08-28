@@ -1,10 +1,45 @@
-[gd_scene load_steps=3 format=3 uid="uid://byygvbou3kcax"]
+[gd_scene load_steps=7 format=3 uid="uid://byygvbou3kcax"]
 
+[ext_resource type="Script" uid="uid://pujfgc0kragc" path="res://Scene/game.gd" id="1_03iqk"]
 [ext_resource type="PackedScene" uid="uid://bsh7ik2yaq433" path="res://Scene/menu.tscn" id="1_w51g1"]
 [ext_resource type="PackedScene" uid="uid://ctwpn4k2ca5iq" path="res://Scene/roulette_machine.tscn" id="2_4jv7b"]
+[ext_resource type="PackedScene" uid="uid://c4loykryjemfs" path="res://Scene/money_label.tscn" id="4_ihreq"]
+[ext_resource type="PackedScene" uid="uid://cio3sc85bcavs" path="res://Scene/biscuit_seller.tscn" id="5_thj8p"]
+[ext_resource type="PackedScene" uid="uid://ftnfbh8ft0sk" path="res://Scene/work_button.tscn" id="6_h8jt7"]
 
 [node name="Game" type="Node2D"]
+script = ExtResource("1_03iqk")
 
 [node name="Menu" parent="." instance=ExtResource("1_w51g1")]
+visible = false
 
-[node name="Roulette_machine" parent="." instance=ExtResource("2_4jv7b")]
+[node name="RouletteMachine" parent="." node_paths=PackedStringArray("money_label") instance=ExtResource("2_4jv7b")]
+money_label = NodePath("../MoneyLabel")
+
+[node name="SetButton" type="Button" parent="."]
+offset_left = 1521.0
+offset_right = 1595.0
+offset_bottom = 75.0
+theme_override_font_sizes/font_size = 48
+text = "⚙️"
+flat = true
+
+[node name="MoneyLabel" parent="." instance=ExtResource("4_ihreq")]
+offset_left = 752.0
+offset_top = 48.0
+offset_right = 968.0
+offset_bottom = 144.0
+theme_override_font_sizes/normal_font_size = 48
+
+[node name="BiscuitSeller" parent="." node_paths=PackedStringArray("money") instance=ExtResource("5_thj8p")]
+offset_left = 1296.0
+offset_top = 8.0
+offset_right = 1296.0
+offset_bottom = 8.0
+money = NodePath("../MoneyLabel")
+
+[node name="WorkButton" parent="." instance=ExtResource("6_h8jt7")]
+offset_left = 800.0
+offset_top = 160.0
+offset_right = 896.0
+offset_bottom = 224.0

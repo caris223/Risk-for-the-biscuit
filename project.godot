@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="risk_for_the_biscuit"
-run/main_scene="uid://ctwpn4k2ca5iq"
+run/main_scene="uid://byygvbou3kcax"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
 

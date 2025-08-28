@@ -13,11 +13,12 @@ script = ExtResource("2_ov1io")
 layout_mode = 0
 offset_left = 12.0
 offset_top = 5.0
-offset_right = 1328.0
+offset_right = 827.0
 offset_bottom = 521.0
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
+size_flags_horizontal = 0
 
 [node name="GridContainer" type="GridContainer" parent="VBoxContainer/HBoxContainer2"]
 layout_mode = 2
@@ -224,33 +225,17 @@ layout_mode = 2
 theme_type_variation = &"RedField"
 text = "34"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer2"]
-layout_mode = 2
-
-[node name="Row1" type="Button" parent="VBoxContainer/HBoxContainer2/VBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "2TO1"
-
-[node name="Row2" type="Button" parent="VBoxContainer/HBoxContainer2/VBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "2TO1"
-
-[node name="Row3" type="Button" parent="VBoxContainer/HBoxContainer2/VBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "2TO1"
-
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Column1" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_stretch_ratio = 0.0
 text = "1ST12
 "
 
@@ -260,17 +245,20 @@ layout_mode = 2
 [node name="1To18" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 text = "1TO18
 "
 
 [node name="EVEN" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 text = "EVEN
 "
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Column2" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer2"]
 unique_name_in_owner = true
@@ -284,6 +272,7 @@ layout_mode = 2
 [node name="RED" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 theme_type_variation = &"RedField"
 text = "RED
 "
@@ -291,11 +280,13 @@ text = "RED
 [node name="BLACK" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 text = "BLACK
 "
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Column3" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer3"]
 unique_name_in_owner = true
@@ -308,51 +299,84 @@ layout_mode = 2
 [node name="ODD" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 text = "ODD"
 
 [node name="19To36" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 text = "19TO36"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="CreditSeller" type="HBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 32.0
 offset_top = 385.0
 offset_right = 72.0
 offset_bottom = 425.0
 
-[node name="Credit100" type="Button" parent="HBoxContainer"]
+[node name="Credit100" type="Button" parent="CreditSeller"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Credit"
-text = "100
+text = "$100
 "
 
-[node name="Credit500" type="Button" parent="HBoxContainer"]
+[node name="Credit500" type="Button" parent="CreditSeller"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Credit"
-text = "500
+text = "$500
 "
 
-[node name="Credit1000" type="Button" parent="HBoxContainer"]
+[node name="Credit1000" type="Button" parent="CreditSeller"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Credit"
-text = "1000
+text = "$1000
 "
 
-[node name="Credit2000" type="Button" parent="HBoxContainer"]
+[node name="Credit2000" type="Button" parent="CreditSeller"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Credit"
-text = "2000
+text = "$2000
 "
 
-[node name="Credit5000" type="Button" parent="HBoxContainer"]
+[node name="Credit5000" type="Button" parent="CreditSeller"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Credit"
-text = "5000
+text = "$5000
 "
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="."]
+layout_mode = 2
+offset_left = 832.0
+offset_top = 6.0
+offset_right = 926.0
+offset_bottom = 197.0
+
+[node name="Row1" type="Button" parent="VBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "2TO1"
+
+[node name="Row2" type="Button" parent="VBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "2TO1"
+
+[node name="Row3" type="Button" parent="VBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "2TO1"
+
+[node name="ResetButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 726.0
+offset_top = 387.0
+offset_right = 824.0
+offset_bottom = 448.0
+text = "Reset"

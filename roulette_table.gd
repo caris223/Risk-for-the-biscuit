@@ -1,4 +1,6 @@
 extends Control
+@export var money:RichTextLabel
+
 @onready var single_3: Button = %Single3
 @onready var single_6: Button = %Single6
 @onready var single_9: Button = %Single9
@@ -48,6 +50,8 @@ extends Control
 @onready var odd: Button = %ODD
 @onready var _19_to_36: Button = %"19To36"
 
+@onready var reset_button: Button = %ResetButton
+
 @onready var bet_buttons_array = [
 	single_1, single_2, single_3, single_4, single_5, single_6,
 	single_7, single_8, single_9, single_10, single_11, single_12,
@@ -67,8 +71,6 @@ extends Control
 @onready var credit_1000: Button = %Credit1000
 @onready var credit_2000: Button = %Credit2000
 @onready var credit_5000: Button = %Credit5000
-
-@onready var money =  $"../Money"
 
 enum {CREDIT_NULL, CREDIT_100,CREDIT_500,CREDIT_1000,CREDIT_2000,CREDIT_5000}
 var credit_hold := CREDIT_NULL
@@ -176,13 +178,33 @@ var bet_table = {
 func reset_bet_table():
 	for bet_type in bet_table:
 		bet_table[bet_type] = 0 
-		
+func reset_credit_hold():
+	var credit_value:int = 0
+	match credit_hold:
+		CREDIT_100: credit_value = 100
+		CREDIT_500: credit_value = 500
+		CREDIT_1000: credit_value = 1000
+		CREDIT_2000: credit_value = 2000
+		CREDIT_5000: credit_value = 5000
+	money.value += credit_value
+	credit_hold = CREDIT_NULL
+func reset_credit_set():
+	for bet_type in bet_table:
+		if bet_table[bet_type]!=0:
+			money.value += bet_table[bet_type]
+			bet_table[bet_type]=0
+
+func _on_reset_button_pressed():
+	reset_credit_hold()
+	reset_credit_set()
+
 func _ready() -> void:
 	credit_100.pressed.connect(_on_credit_100_pressed)
 	credit_500.pressed.connect(_on_credit_500_pressed)
 	credit_1000.pressed.connect(_on_credit_1000_pressed)
 	credit_2000.pressed.connect(_on_credit_2000_pressed)
 	credit_5000.pressed.connect(_on_credit_5000_pressed)
+	reset_button.pressed.connect(_on_reset_button_pressed)
 
 	# Group all betting buttons and their string names into a dictionary
 	var bet_buttons = {
@@ -212,30 +234,38 @@ func _ready() -> void:
 		button_node.pressed.connect(_on_bet_button_pressed.bind(button_name))
 	
 func _on_credit_100_pressed():
+	reset_credit_hold()
 	print("credit_100_pressed")
 	print(money.value)
 	if money.value>=100:
 		money.value-=100
 		credit_hold = CREDIT_100
 func _on_credit_500_pressed():
+	reset_credit_hold()
 	if money.value>=500:
 		money.value-=500
 		credit_hold = CREDIT_500
 func _on_credit_1000_pressed():
+	reset_credit_hold()
 	if money.value>=1000:
 		money.value-=1000
 		credit_hold = CREDIT_1000
 func _on_credit_2000_pressed():
+	reset_credit_hold()
+	print("credit_hold:",str(credit_hold))
 	if money.value>=2000:
 		money.value-=2000
 		credit_hold = CREDIT_2000
 func _on_credit_5000_pressed():
+	reset_credit_hold()
+	print("credit_hold:",str(credit_hold))
 	if money.value>=5000:
 		money.value-=5000
 		credit_hold = CREDIT_5000
 func set_disabled(disabled:bool):
 	for button in bet_buttons_array:
 		button.disabled = disabled
+	reset_button.disabled = disabled
 		
 # This single function handles a press from any bet button.
 func _on_bet_button_pressed(button_name: String):
