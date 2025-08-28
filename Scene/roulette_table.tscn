@@ -1,0 +1,358 @@
+[gd_scene load_steps=3 format=3 uid="uid://cndgs2fdiuld7"]
+
+[ext_resource type="Theme" uid="uid://cjbeq8jcl0vd3" path="res://Scene/main_theme.tres" id="1_7rdkj"]
+[ext_resource type="Script" uid="uid://crqvaa6s2vqmg" path="res://roulette_table.gd" id="2_ov1io"]
+
+[node name="RouletteTable" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+theme = ExtResource("1_7rdkj")
+script = ExtResource("2_ov1io")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 5.0
+offset_right = 1328.0
+offset_bottom = 521.0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+columns = 12
+
+[node name="Single3" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RedField"
+text = "3"
+
+[node name="Single6" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BlackField"
+text = "6
+"
+
+[node name="Single9" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RedField"
+text = "9
+"
+
+[node name="Single12" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RedField"
+text = "12"
+
+[node name="Single15" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "15"
+
+[node name="Single18" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RedField"
+text = "18"
+
+[node name="Single21" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RedField"
+text = "21"
+
+[node name="Single24" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "24"
+
+[node name="Single27" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RedField"
+text = "27"
+
+[node name="Single30" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RedField"
+text = "30"
+
+[node name="Single33" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "33"
+
+[node name="Single36" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RedField"
+text = "36"
+
+[node name="Single2" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "2"
+
+[node name="Single5" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RedField"
+text = "5"
+
+[node name="Single8" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "8"
+
+[node name="Single11" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "11"
+
+[node name="Single14" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RedField"
+text = "14"
+
+[node name="Single17" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "17"
+
+[node name="Single20" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "20"
+
+[node name="Single23" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RedField"
+text = "23"
+
+[node name="Single26" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "26"
+
+[node name="Single29" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "29"
+
+[node name="Single32" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RedField"
+text = "32"
+
+[node name="Single35" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "35"
+
+[node name="Single1" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RedField"
+text = "1"
+
+[node name="Single4" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "4"
+
+[node name="Single7" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RedField"
+text = "7"
+
+[node name="Single10" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "10"
+
+[node name="Single13" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "13"
+
+[node name="Single16" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RedField"
+text = "16"
+
+[node name="Single19" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RedField"
+text = "19"
+
+[node name="Single22" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "22"
+
+[node name="Single25" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RedField"
+text = "25"
+
+[node name="Single28" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "28"
+
+[node name="Single31" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "31"
+
+[node name="Single34" type="Button" parent="VBoxContainer/HBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RedField"
+text = "34"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+
+[node name="Row1" type="Button" parent="VBoxContainer/HBoxContainer2/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "2TO1"
+
+[node name="Row2" type="Button" parent="VBoxContainer/HBoxContainer2/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "2TO1"
+
+[node name="Row3" type="Button" parent="VBoxContainer/HBoxContainer2/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "2TO1"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Column1" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1ST12
+"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="1To18" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1TO18
+"
+
+[node name="EVEN" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "EVEN
+"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Column2" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "2ND12
+"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="RED" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RedField"
+text = "RED
+"
+
+[node name="BLACK" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer2/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "BLACK
+"
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Column3" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer3"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "3RD12"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer3"]
+layout_mode = 2
+
+[node name="ODD" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ODD"
+
+[node name="19To36" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "19TO36"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 385.0
+offset_right = 72.0
+offset_bottom = 425.0
+
+[node name="Credit100" type="Button" parent="HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Credit"
+text = "100
+"
+
+[node name="Credit500" type="Button" parent="HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Credit"
+text = "500
+"
+
+[node name="Credit1000" type="Button" parent="HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Credit"
+text = "1000
+"
+
+[node name="Credit2000" type="Button" parent="HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Credit"
+text = "2000
+"
+
+[node name="Credit5000" type="Button" parent="HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Credit"
+text = "5000
+"

@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://ctwpn4k2ca5iq"]
+
+[ext_resource type="PackedScene" uid="uid://cndgs2fdiuld7" path="res://Scene/roulette_table.tscn" id="1_3rul3"]
+[ext_resource type="Script" uid="uid://cqulcaddbwkq6" path="res://Scene/roulette_machine.gd" id="1_c7c1j"]
+[ext_resource type="Texture2D" uid="uid://b5lu12y8ytvj1" path="res://assets/arabesque-1920x1080.png" id="2_bipny"]
+[ext_resource type="PackedScene" uid="uid://uojanktkd28k" path="res://Scene/roulette_wheel.tscn" id="2_c7c1j"]
+[ext_resource type="PackedScene" uid="uid://c4loykryjemfs" path="res://Scene/money_label.tscn" id="4_jqspd"]
+[ext_resource type="PackedScene" uid="uid://ftnfbh8ft0sk" path="res://Scene/work_button.tscn" id="5_bipny"]
+
+[node name="Roulette_machine" type="Node2D"]
+script = ExtResource("1_c7c1j")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(799, 443)
+texture = ExtResource("2_bipny")
+
+[node name="RouletteTable" parent="." instance=ExtResource("1_3rul3")]
+offset_left = 686.0
+offset_top = 140.0
+offset_right = 686.0
+offset_bottom = 140.0
+
+[node name="RouletteWheel" parent="." instance=ExtResource("2_c7c1j")]
+position = Vector2(347, 36)
+scale = Vector2(1.55241, 1.55241)
+
+[node name="Money" parent="." instance=ExtResource("4_jqspd")]
+offset_left = 956.0
+offset_top = 28.0
+offset_right = 1166.0
+offset_bottom = 99.0
+theme_override_font_sizes/normal_font_size = 24
+
+[node name="WorkButton" parent="." instance=ExtResource("5_bipny")]
+offset_left = 763.0
+offset_top = 25.0
+offset_right = 907.0
+offset_bottom = 108.0
+theme_override_font_sizes/font_size = 36

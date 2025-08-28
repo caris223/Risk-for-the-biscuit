@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3 uid="uid://uojanktkd28k"]
+
+[ext_resource type="Script" uid="uid://cbr04kbci14tj" path="res://Scene/roulette_wheel.gd" id="1_r8icc"]
+[ext_resource type="Texture2D" uid="uid://b6q87ldhdqavx" path="res://assets/RouletteWheel.svg" id="2_ohg00"]
+[ext_resource type="Script" uid="uid://bjwp3fi83n4qp" path="res://addons/primitive_shapes/triangle.gd" id="3_ywebt"]
+
+[node name="RouletteWheel" type="Node2D"]
+script = ExtResource("1_r8icc")
+
+[node name="RouletteWheel" type="Sprite2D" parent="."]
+position = Vector2(551, 335)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_ohg00")
+
+[node name="Triangle" type="Node2D" parent="."]
+position = Vector2(551, 92)
+rotation = 3.14159
+script = ExtResource("3_ywebt")
+side = 50.0
+color = Color(1, 1, 0, 1)
+metadata/_custom_type_script = "uid://bjwp3fi83n4qp"
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 66.0
+offset_top = 64.0
+offset_right = 106.0
+offset_bottom = 104.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control"]
+layout_mode = 0
+offset_left = 438.0
+offset_top = 494.0
+offset_right = 532.0
+offset_bottom = 552.0
+
+[node name="Button" type="Button" parent="Control/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Spin Wheel"
+
+[node name="Label" type="Label" parent="Control/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Result:"

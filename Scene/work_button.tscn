@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://ftnfbh8ft0sk"]
+
+[ext_resource type="Theme" uid="uid://cjbeq8jcl0vd3" path="res://Scene/main_theme.tres" id="1_eh5b3"]
+
+[node name="WorkButton" type="Button"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1475.0
+offset_bottom = -841.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_eh5b3")
+text = "Work"

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://c4loykryjemfs"]
+
+[ext_resource type="Theme" uid="uid://cjbeq8jcl0vd3" path="res://Scene/main_theme.tres" id="1_pqh4s"]
+[ext_resource type="Script" uid="uid://0e8w1f4ufoog" path="res://Scene/money_label.gd" id="2_x5dgt"]
+
+[node name="MoneyLabel" type="RichTextLabel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1494.0
+offset_bottom = -847.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_pqh4s")
+text = "$100"
+script = ExtResource("2_x5dgt")
