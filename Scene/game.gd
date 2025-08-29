@@ -12,6 +12,7 @@ func _ready() -> void:
 	work_button.pressed.connect(_on_work_button_pressed)
 	biscuit_seller.selled.connect(_on_biscuit_selled)
 	_restart()
+	menu.show()
 func _on_restart():
 	_restart()
 func _on_set_button_pressed():
@@ -27,6 +28,7 @@ func _restart():
 	menu.hide()
 	menu.show_message("Buy the $10000 🍪 to win")
 	biscuit_seller.show_message("")
+	roulette_machine.reset()
 func _on_work_button_pressed():
 	money.value+=2
 func _on_biscuit_selled():

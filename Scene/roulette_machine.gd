@@ -33,9 +33,12 @@ func _get_active_bets(all_bets: Dictionary) -> Dictionary:
 			# 4. If it's not zero, add it to the new dictionary
 			active_bets[bet_type] = bet_amount
 	return active_bets # 5. Return the new dictionary
+func reset():
+	_reset_state()
 func _reset_state():
 	roulette_table.set_disabled(false)
-	roulette_table.reset_bet_table()
+	roulette_table.clear_bet_table()
+	roulette_table.clear_credit_hold()
 	
 func update_roulette_result():
 	var earned_money:int = 0
@@ -66,25 +69,24 @@ func caculate_bet_winnings(bet_type: String, bet_amount: int, result: int) -> in
 
 	# 使用 match 语句处理所有其他固定名称的投注类型
 	match bet_type:
-		# ----- 赔率 2:1 的投注 (返回3倍本金) -----
-		"column_1":
+		"row_1":
 			if result in [1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34]:
 				return bet_amount * 3
-		"column_2":
+		"row_2":
 			if result in [2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35]:
 				return bet_amount * 3
-		"column_3":
+		"row_3":
 			if result in [3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36]:
 				return bet_amount * 3
 		
-		# 注意：这里的 "row" 对应的是“打”（Dozen bets）的逻辑
-		"row_1": # 对应 1st Dozen (1-12)
+
+		"column_1": # 对应 1st Dozen (1-12)
 			if result >= 1 and result <= 12:
 				return bet_amount * 3
-		"row_2": # 对应 2nd Dozen (13-24)
+		"column_2": # 对应 2nd Dozen (13-24)
 			if result >= 13 and result <= 24:
 				return bet_amount * 3
-		"row_3": # 对应 3rd Dozen (25-36)
+		"column_3": # 对应 3rd Dozen (25-36)
 			if result >= 25 and result <= 36:
 				return bet_amount * 3
 

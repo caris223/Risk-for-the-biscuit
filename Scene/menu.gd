@@ -1,8 +1,6 @@
 extends CanvasLayer
 @onready var restart_button: Button = %Restart
-@onready var label: Label = %Label
-
-
+@onready var label: RichTextLabel = %Label
 signal restart
 
 func show_message(message:String):

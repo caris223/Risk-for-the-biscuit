@@ -1,4 +1,25 @@
-[gd_resource type="Theme" load_steps=20 format=4 uid="uid://cjbeq8jcl0vd3"]
+[gd_resource type="Theme" load_steps=25 format=4 uid="uid://cjbeq8jcl0vd3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vx3f"]
+content_margin_left = 22.0
+content_margin_top = 15.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+bg_color = Color(0.842668, 0.648271, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ipbjn"]
+content_margin_left = 22.0
+content_margin_top = 15.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k1xt1"]
+content_margin_left = 22.0
+content_margin_top = 15.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+bg_color = Color(0.842668, 0.648271, 0, 1)
 
 [sub_resource type="Image" id="Image_tvan4"]
 data = {
@@ -2950,16 +2971,26 @@ corner_radius_top_right = 100
 corner_radius_bottom_right = 100
 corner_radius_bottom_left = 100
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w7jb1"]
+content_margin_left = 22.0
+content_margin_top = 15.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+bg_color = Color(0.842668, 0.648271, 0, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tk1sm"]
 content_margin_left = 22.0
 content_margin_top = 15.0
 content_margin_right = 22.0
 content_margin_bottom = 18.0
 bg_color = Color(1, 0, 0, 1)
-corner_radius_top_left = 48
-corner_radius_top_right = 48
-corner_radius_bottom_right = 48
-corner_radius_bottom_left = 48
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u525c"]
+content_margin_left = 22.0
+content_margin_top = 15.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+bg_color = Color(0.842668, 0.648271, 0, 1)
 
 [sub_resource type="FontFile" id="FontFile_7ifoq"]
 cache/0/16/0/ascent = 0.0
@@ -2977,6 +3008,11 @@ cache/0/32/0/descent = 0.0
 cache/0/32/0/underline_position = 0.0
 cache/0/32/0/underline_thickness = 0.0
 cache/0/32/0/scale = 1.0
+cache/0/48/0/ascent = 0.0
+cache/0/48/0/descent = 0.0
+cache/0/48/0/underline_position = 0.0
+cache/0/48/0/underline_thickness = 0.0
+cache/0/48/0/scale = 1.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5l4ti"]
 content_margin_left = 4.0
@@ -3013,6 +3049,9 @@ corner_radius_bottom_left = 48
 [resource]
 default_font_size = 20
 BlackField/base_type = &"Button"
+BlackField/styles/hover = SubResource("StyleBoxFlat_5vx3f")
+BlackField/styles/normal = SubResource("StyleBoxFlat_ipbjn")
+BlackField/styles/pressed = SubResource("StyleBoxFlat_k1xt1")
 Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
 Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
 Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
@@ -3059,7 +3098,9 @@ Credit/styles/focus = SubResource("StyleBoxFlat_y64fv")
 Credit/styles/normal = SubResource("StyleBoxFlat_y64fv")
 Credit/styles/pressed = SubResource("StyleBoxFlat_y64fv")
 RedField/base_type = &"Button"
+RedField/styles/hover = SubResource("StyleBoxFlat_w7jb1")
 RedField/styles/normal = SubResource("StyleBoxFlat_tk1sm")
+RedField/styles/pressed = SubResource("StyleBoxFlat_u525c")
 RichTextLabel/fonts/normal_font = SubResource("FontFile_7ifoq")
 RichTextLabel/styles/focus = SubResource("StyleBoxFlat_5l4ti")
 RichTextLabel/styles/normal = SubResource("StyleBoxFlat_t6184")

@@ -65,7 +65,44 @@ extends Control
 	even, odd,
 	red, black
 ]
-
+const bet_buttons_str = {
+	"single_1": "1", "single_2": "2", "single_3": "3", 
+	"single_4": "4", "single_5": "5", "single_6": "6",
+	"single_7": "7", "single_8": "8", "single_9": "9",
+	"single_10": "10", "single_11": "11", "single_12": "12",
+	"single_13": "13", "single_14": "14", "single_15": "15",
+	"single_16": "16", "single_17": "17", "single_18": "18",
+	"single_19": "19", "single_20": "20", "single_21": "21",
+	"single_22": "22", "single_23": "23", "single_24": "24",
+	"single_25": "25", "single_26": "26", "single_27": "27",
+	"single_28": "28", "single_29": "29", "single_30": "30",
+	"single_31": "31", "single_32": "32", "single_33": "33",
+	"single_34": "34", "single_35": "35", "single_36": "36",
+	"row_1": "2TO1", "row_2": "2TO1", "row_3": "2TO1",
+	"column_1": "1ST12", "column_2": "2ND12", "column_3": "3RD12",
+	"1To18": "1TO18", "19To36": "19TO36",
+	"even": "EVEN", "odd": "ODD",
+	"red": "RED", "black": "BLACK"
+}
+@onready var bet_buttons = {
+	"single_1": single_1, "single_2": single_2, "single_3": single_3,
+	"single_4": single_4, "single_5": single_5, "single_6": single_6,
+	"single_7": single_7, "single_8": single_8, "single_9": single_9,
+	"single_10": single_10, "single_11": single_11, "single_12": single_12,
+	"single_13": single_13, "single_14": single_14, "single_15": single_15,
+	"single_16": single_16, "single_17": single_17, "single_18": single_18,
+	"single_19": single_19, "single_20": single_20, "single_21": single_21,
+	"single_22": single_22, "single_23": single_23, "single_24": single_24,
+	"single_25": single_25, "single_26": single_26, "single_27": single_27,
+	"single_28": single_28, "single_29": single_29, "single_30": single_30,
+	"single_31": single_31, "single_32": single_32, "single_33": single_33,
+	"single_34": single_34, "single_35": single_35, "single_36": single_36,
+	"row_1": row_1, "row_2": row_2, "row_3": row_3,
+	"column_1": column_1, "column_2": column_2, "column_3": column_3,
+	"1To18": _1_to_18, "19To36": _19_to_36,
+	"even": even, "odd": odd,
+	"red": red, "black": black
+}
 @onready var credit_100: Button = %Credit100
 @onready var credit_500: Button = %Credit500
 @onready var credit_1000: Button = %Credit1000
@@ -175,9 +212,13 @@ var bet_table = {
 	"odd": 0,
 	"19To36": 0,
 }
-func reset_bet_table():
+
+func clear_bet_table():
 	for bet_type in bet_table:
-		bet_table[bet_type] = 0 
+		bet_table[bet_type] = 0
+		bet_buttons[bet_type].text = bet_buttons_str[bet_type]
+func clear_credit_hold():
+	credit_hold = CREDIT_NULL
 func reset_credit_hold():
 	var credit_value:int = 0
 	match credit_hold:
@@ -193,6 +234,7 @@ func reset_credit_set():
 		if bet_table[bet_type]!=0:
 			money.value += bet_table[bet_type]
 			bet_table[bet_type]=0
+			bet_buttons[bet_type].text = bet_buttons_str[bet_type]
 
 func _on_reset_button_pressed():
 	reset_credit_hold()
@@ -207,25 +249,7 @@ func _ready() -> void:
 	reset_button.pressed.connect(_on_reset_button_pressed)
 
 	# Group all betting buttons and their string names into a dictionary
-	var bet_buttons = {
-		"single_1": single_1, "single_2": single_2, "single_3": single_3,
-		"single_4": single_4, "single_5": single_5, "single_6": single_6,
-		"single_7": single_7, "single_8": single_8, "single_9": single_9,
-		"single_10": single_10, "single_11": single_11, "single_12": single_12,
-		"single_13": single_13, "single_14": single_14, "single_15": single_15,
-		"single_16": single_16, "single_17": single_17, "single_18": single_18,
-		"single_19": single_19, "single_20": single_20, "single_21": single_21,
-		"single_22": single_22, "single_23": single_23, "single_24": single_24,
-		"single_25": single_25, "single_26": single_26, "single_27": single_27,
-		"single_28": single_28, "single_29": single_29, "single_30": single_30,
-		"single_31": single_31, "single_32": single_32, "single_33": single_33,
-		"single_34": single_34, "single_35": single_35, "single_36": single_36,
-		"row_1": row_1, "row_2": row_2, "row_3": row_3,
-		"column_1": column_1, "column_2": column_2, "column_3": column_3,
-		"1To18": _1_to_18, "19To36": _19_to_36,
-		"even": even, "odd": odd,
-		"red": red, "black": black
-	}
+
 
 	# Loop through the dictionary to connect each button's 'pressed' signal
 	for button_name in bet_buttons:
@@ -290,6 +314,7 @@ func _on_bet_button_pressed(button_name: String):
 	if credit_value >= min_bet_required:
 		# If the bet is valid, add the credit value to the bet_table.
 		bet_table[button_name] += credit_value
+		bet_buttons[button_name].text = "🪙"
 		credit_hold = CREDIT_NULL
 		print("Bet of %d placed on '%s'. New total for this bet: %d" % [credit_value, button_name, bet_table[button_name]])
 	else:
