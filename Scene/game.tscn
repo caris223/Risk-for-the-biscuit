@@ -1,11 +1,16 @@
-[gd_scene load_steps=7 format=3 uid="uid://byygvbou3kcax"]
+[gd_scene load_steps=12 format=3 uid="uid://byygvbou3kcax"]
 
 [ext_resource type="Script" uid="uid://pujfgc0kragc" path="res://Scene/game.gd" id="1_03iqk"]
 [ext_resource type="PackedScene" uid="uid://bsh7ik2yaq433" path="res://Scene/menu.tscn" id="1_w51g1"]
 [ext_resource type="PackedScene" uid="uid://ctwpn4k2ca5iq" path="res://Scene/roulette_machine.tscn" id="2_4jv7b"]
+[ext_resource type="Theme" uid="uid://cjbeq8jcl0vd3" path="res://Scene/main_theme.tres" id="4_h8jt7"]
 [ext_resource type="PackedScene" uid="uid://c4loykryjemfs" path="res://Scene/money_label.tscn" id="4_ihreq"]
 [ext_resource type="PackedScene" uid="uid://cio3sc85bcavs" path="res://Scene/biscuit_seller.tscn" id="5_thj8p"]
 [ext_resource type="PackedScene" uid="uid://ftnfbh8ft0sk" path="res://Scene/work_button.tscn" id="6_h8jt7"]
+[ext_resource type="PackedScene" uid="uid://cgebmk155rj3" path="res://Scene/down_bar.tscn" id="8_sagxc"]
+[ext_resource type="Texture2D" uid="uid://b5lu12y8ytvj1" path="res://assets/arabesque-1920x1080.png" id="9_8f6ah"]
+[ext_resource type="AudioStream" uid="uid://kwr27qhi7363" path="res://assets/music/PitcherPerfectTheme_Loopable.ogg" id="10_twwsd"]
+[ext_resource type="Script" uid="uid://cij7y8t3nwl3" path="res://Scene/bgm_player.gd" id="11_c6b8m"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_03iqk")
@@ -17,9 +22,12 @@ visible = false
 money_label = NodePath("../MoneyLabel")
 
 [node name="SetButton" type="Button" parent="."]
-offset_left = 1521.0
-offset_right = 1595.0
-offset_bottom = 75.0
+z_index = 1
+offset_left = 1600.0
+offset_top = 8.0
+offset_right = 1704.0
+offset_bottom = 105.0
+theme = ExtResource("4_h8jt7")
 theme_override_font_sizes/font_size = 48
 text = "⚙️"
 flat = true
@@ -27,15 +35,15 @@ flat = true
 [node name="MoneyLabel" parent="." instance=ExtResource("4_ihreq")]
 offset_left = 752.0
 offset_top = 48.0
-offset_right = 968.0
+offset_right = 1064.0
 offset_bottom = 144.0
 theme_override_font_sizes/normal_font_size = 48
 
 [node name="BiscuitSeller" parent="." node_paths=PackedStringArray("money") instance=ExtResource("5_thj8p")]
-offset_left = 1296.0
-offset_top = 8.0
-offset_right = 1296.0
-offset_bottom = 8.0
+offset_left = 1312.0
+offset_top = 60.0
+offset_right = 1312.0
+offset_bottom = 60.0
 money = NodePath("../MoneyLabel")
 
 [node name="WorkButton" parent="." instance=ExtResource("6_h8jt7")]
@@ -43,3 +51,21 @@ offset_left = 800.0
 offset_top = 160.0
 offset_right = 896.0
 offset_bottom = 224.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="InfoBar" parent="CanvasLayer" instance=ExtResource("8_sagxc")]
+unique_name_in_owner = true
+
+[node name="BackGround" type="Sprite2D" parent="CanvasLayer"]
+z_index = -2
+position = Vector2(852, 450)
+scale = Vector2(0.8875, 0.833333)
+texture = ExtResource("9_8f6ah")
+
+[node name="BGMPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_twwsd")
+volume_db = -3.56
+autoplay = true
+script = ExtResource("11_c6b8m")

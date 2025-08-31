@@ -1,0 +1,51 @@
+[gd_scene load_steps=4 format=3 uid="uid://cgebmk155rj3"]
+
+[ext_resource type="Theme" uid="uid://cjbeq8jcl0vd3" path="res://Scene/main_theme.tres" id="1_4vwbq"]
+[ext_resource type="Script" uid="uid://drr47boadgaxo" path="res://Scene/down_bar.gd" id="2_eesyd"]
+[ext_resource type="FontFile" uid="uid://cpyj3id660jqj" path="res://font/OpenSans-VariableFont_wdth,wght.ttf" id="3_cdi7x"]
+
+[node name="DownBar" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("1_4vwbq")
+script = ExtResource("2_eesyd")
+metadata/_edit_lock_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.205882
+anchor_top = 0.903111
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 0.199951
+theme_override_fonts/normal_font = ExtResource("3_cdi7x")
+theme_override_font_sizes/normal_font_size = 35
+text = "Work for money, make your bet and spin the wheel."
+metadata/_edit_use_anchors_ = true
+
+[node name="TextTimer" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="EmotionTimer" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="Face" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0876471
+anchor_top = 0.903333
+anchor_right = 0.198588
+anchor_bottom = 1.00111
+offset_right = 0.399963
+offset_bottom = -1.0
+theme_override_fonts/normal_font = ExtResource("3_cdi7x")
+theme_override_font_sizes/normal_font_size = 35
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true

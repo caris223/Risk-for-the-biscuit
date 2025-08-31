@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://cndgs2fdiuld7"]
+[gd_scene load_steps=5 format=3 uid="uid://cndgs2fdiuld7"]
 
 [ext_resource type="Theme" uid="uid://cjbeq8jcl0vd3" path="res://Scene/main_theme.tres" id="1_7rdkj"]
-[ext_resource type="Script" uid="uid://crqvaa6s2vqmg" path="res://roulette_table.gd" id="2_ov1io"]
+[ext_resource type="Script" uid="uid://crqvaa6s2vqmg" path="res://Scene/roulette_table.gd" id="2_ov1io"]
+[ext_resource type="AudioStream" uid="uid://ctj4an0755530" path="res://assets/music/HIT_SHORT_04.wav" id="3_ov1io"]
+[ext_resource type="AudioStream" uid="uid://cj1sgpt0pvvl8" path="res://assets/music/PC Keyboard_Brush_18.wav" id="4_1uhsm"]
 
 [node name="RouletteTable" type="Control"]
 layout_mode = 3
@@ -398,9 +400,9 @@ text = "$5000
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="."]
 layout_mode = 2
-offset_left = 875.0
+offset_left = 902.0
 offset_top = 5.0
-offset_right = 969.0
+offset_right = 999.0
 offset_bottom = 214.0
 
 [node name="Row1" type="Button" parent="VBoxContainer2"]
@@ -435,3 +437,9 @@ offset_top = 387.0
 offset_right = 824.0
 offset_bottom = 448.0
 text = "Reset"
+
+[node name="BetSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_ov1io")
+
+[node name="CreditBoughtSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_1uhsm")

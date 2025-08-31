@@ -1,5 +1,7 @@
 extends Node2D
 @export var money_label: RichTextLabel 
+signal event(event_type:int, amount:int)
+signal message(new_message:String)
 
 @onready var roulette_table: Control = $RouletteTable
 @onready var roulette_wheel: Node2D = $RouletteWheel
@@ -11,18 +13,28 @@ var bet_table:Dictionary
 var result
 func _ready() -> void:
 	roulette_table.money = money_label
+	roulette_table.message.connect(func(new_message):_show_message(new_message))
 	money_label.value = 1000
 	roulette_wheel.end_roll.connect(_on_roulette_end)
 	roulette_wheel.start_roll.connect(_on_roulette_start)
-
+	
 func _on_roulette_start():
 	roulette_table.set_disabled(true)
 	bet_table = roulette_table.bet_table
-	
+	var active_bets = _get_active_bets(bet_table)
+	print(active_bets)
+	var total_bet_amount:int = 0
+	for bet in active_bets:
+		total_bet_amount += active_bets[bet]
+	print("total bet amount: "+str(total_bet_amount))
+	event.emit(DownBar.EVENT_ROLL_START, total_bet_amount)
 func _on_roulette_end(new_result):
 	result = int(new_result)
 	print("result:"+str(result))
 	update_roulette_result()
+func _show_message(new_message:String):
+	message.emit(new_message)
+
 func _get_active_bets(all_bets: Dictionary) -> Dictionary:
 	var active_bets = {} # 1. Create a new empty dictionary
 	# 2. Loop through each key in the input dictionary
@@ -43,13 +55,15 @@ func _reset_state():
 func update_roulette_result():
 	var earned_money:int = 0
 	var active_bets = _get_active_bets(bet_table)
-	print(active_bets)
+	
 	for bet_type in active_bets:
 		var bet_amount = active_bets[bet_type]
 		if bet_amount!=0:
 			earned_money += caculate_bet_winnings(bet_type, bet_amount, result)
 	money_label.value += earned_money
 	print("earned_money:"+str(earned_money))
+	event.emit(DownBar.EVENT_ROLL_COMPLETE, earned_money)
+	# _show_message("money back: $"+str(earned_money))
 	print("updated money:"+str(money_label.value))
 	_reset_state()
 func caculate_bet_winnings(bet_type: String, bet_amount: int, result: int) -> int:
@@ -62,20 +76,20 @@ func caculate_bet_winnings(bet_type: String, bet_amount: int, result: int) -> in
 		var number_str = bet_type.substr(7) 
 		# 检查提取的部分是否为有效数字，并且是否与结果匹配
 		if int(number_str) == result:
-			return bet_amount * 36 # 赔率 35:1
+			return bet_amount * 36 
 
 	# 定义红色数字，用于颜色判断
 	var red_numbers = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]
 
 	# 使用 match 语句处理所有其他固定名称的投注类型
 	match bet_type:
-		"row_1":
+		"row_3":
 			if result in [1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34]:
 				return bet_amount * 3
 		"row_2":
 			if result in [2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35]:
 				return bet_amount * 3
-		"row_3":
+		"row_1":
 			if result in [3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36]:
 				return bet_amount * 3
 		

@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://uojanktkd28k"]
+[gd_scene load_steps=6 format=3 uid="uid://uojanktkd28k"]
 
 [ext_resource type="Script" uid="uid://cbr04kbci14tj" path="res://Scene/roulette_wheel.gd" id="1_r8icc"]
 [ext_resource type="Texture2D" uid="uid://b6q87ldhdqavx" path="res://assets/RouletteWheel.svg" id="2_ohg00"]
 [ext_resource type="Script" uid="uid://bjwp3fi83n4qp" path="res://addons/primitive_shapes/triangle.gd" id="3_ywebt"]
 [ext_resource type="Theme" uid="uid://cjbeq8jcl0vd3" path="res://Scene/main_theme.tres" id="4_ohg00"]
+[ext_resource type="AudioStream" uid="uid://cogj4cstoduyv" path="res://assets/music/rollwheel.wav" id="5_ywebt"]
 
 [node name="RouletteWheel" type="Node2D"]
 script = ExtResource("1_r8icc")
@@ -32,18 +33,23 @@ theme = ExtResource("4_ohg00")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control"]
 layout_mode = 0
-offset_left = 408.0
-offset_top = 240.0
-offset_right = 560.0
-offset_bottom = 333.0
+offset_left = 415.0
+offset_top = 183.0
+offset_right = 555.0
+offset_bottom = 374.0
 
 [node name="Button" type="Button" parent="Control/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Spin Wheel"
+text = "Spin"
 
 [node name="Label" type="Label" parent="Control/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Result:"
+theme_override_font_sizes/font_size = 96
+text = "00"
+horizontal_alignment = 1
+
+[node name="RouletteSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_ywebt")
+volume_db = 6.753

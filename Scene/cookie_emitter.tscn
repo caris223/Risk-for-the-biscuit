@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3 uid="uid://mt54vb6qwt3m"]
+
+[ext_resource type="Texture2D" uid="uid://d1jh1rq7pbrg5" path="res://assets/cookie.svg" id="1_5xmvr"]
+
+[sub_resource type="Curve" id="Curve_5xmvr"]
+_data = [Vector2(0.0179372, 1), 0.0, -0.332914, 0, 0, Vector2(0.986547, 0.0898877), -2.67266, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_vd3bp"]
+curve = SubResource("Curve_5xmvr")
+
+[sub_resource type="Curve" id="Curve_la104"]
+_data = [Vector2(0, 0.460674), 0.0, 0.118376, 0, 0, Vector2(1, 1), 0.578219, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_mm73k"]
+curve = SubResource("Curve_la104")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_aloyq"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 25.38
+direction = Vector3(0, -1, 0)
+spread = 15.0
+initial_velocity_min = 425.29
+initial_velocity_max = 459.78
+gravity = Vector3(0, 99.8, 0)
+linear_accel_min = -22.22
+linear_accel_max = -22.22
+scale_curve = SubResource("CurveTexture_mm73k")
+alpha_curve = SubResource("CurveTexture_vd3bp")
+
+[node name="CookieEmitter" type="GPUParticles2D"]
+position = Vector2(1306, 898)
+amount = 18
+texture = ExtResource("1_5xmvr")
+lifetime = 4.0
+process_material = SubResource("ParticleProcessMaterial_aloyq")
