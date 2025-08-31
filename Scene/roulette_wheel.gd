@@ -2,6 +2,7 @@ extends Node2D
 @onready var roulette_wheel: Sprite2D = $RouletteWheel
 @onready var button: Button = %Button
 @onready var label: Label = %Label
+@onready var roulette_sound: AudioStreamPlayer = $RouletteSound
 
 signal end_roll(number:String)
 signal start_roll
@@ -20,21 +21,25 @@ func _spin_wheel():
 	start_roll.emit()
 	roulette_wheel.rotation = fmod(roulette_wheel.rotation, 2*PI)
 	wheel_angel_velocity = randf_range(5,20)
+	roulette_sound.play()
 	print(wheel_angel_velocity)
 	button.disabled=true
 	is_spinning = true
 
 func _physics_process(delta: float) -> void:
 	if is_spinning:
-		if wheel_angel_velocity > 0.8:
+		if wheel_angel_velocity > 0.6:
 			roulette_wheel.rotate(wheel_angel_velocity*delta)
 			wheel_angel_velocity-= wheel_angel_damp*delta*wheel_angel_velocity
 		else:
-			wheel_angel_velocity = 0.0
-			button.disabled=false
-			_show_result()
-			is_spinning = false
-		
+			_stop_spin_wheel()
+			
+func _stop_spin_wheel():
+	wheel_angel_velocity = 0.0
+	button.disabled=false
+	_show_result()
+	roulette_sound.stop()
+	is_spinning = false
 func _show_result() -> void:
 	print("roulette_wheel.rotation:"+str(roulette_wheel.rotation))
 	var rotation_mark = roulette_wheel.rotation/(2*PI)*38
@@ -42,5 +47,5 @@ func _show_result() -> void:
 	var discrete_index = int(round(rotation_mark))%38
 	print("discrete_index:" + str(discrete_index))
 	var result = roulette_array[discrete_index]
-	label.text = "Result:" + result
+	label.text = result
 	end_roll.emit(result)

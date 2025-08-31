@@ -1,5 +1,9 @@
 extends Control
 @export var money:RichTextLabel
+signal message(new_message:String)
+
+@onready var bet_sound_player: AudioStreamPlayer = $BetSoundPlayer
+@onready var credit_bought_sound_player: AudioStreamPlayer = $CreditBoughtSoundPlayer
 
 @onready var single_3: Button = %Single3
 @onready var single_6: Button = %Single6
@@ -49,7 +53,6 @@ extends Control
 @onready var column_3: Button = %Column3
 @onready var odd: Button = %ODD
 @onready var _19_to_36: Button = %"19To36"
-
 @onready var reset_button: Button = %ResetButton
 
 @onready var bet_buttons_array = [
@@ -65,6 +68,8 @@ extends Control
 	even, odd,
 	red, black
 ]
+func show_message(new_message:String):
+	message.emit(new_message)
 const bet_buttons_str = {
 	"single_1": "1", "single_2": "2", "single_3": "3", 
 	"single_4": "4", "single_5": "5", "single_6": "6",
@@ -264,28 +269,34 @@ func _on_credit_100_pressed():
 	if money.value>=100:
 		money.value-=100
 		credit_hold = CREDIT_100
+		credit_bought_sound_player.play()
+	
 func _on_credit_500_pressed():
 	reset_credit_hold()
 	if money.value>=500:
 		money.value-=500
 		credit_hold = CREDIT_500
+		credit_bought_sound_player.play()
 func _on_credit_1000_pressed():
 	reset_credit_hold()
 	if money.value>=1000:
 		money.value-=1000
 		credit_hold = CREDIT_1000
+		credit_bought_sound_player.play()
 func _on_credit_2000_pressed():
 	reset_credit_hold()
 	print("credit_hold:",str(credit_hold))
 	if money.value>=2000:
 		money.value-=2000
 		credit_hold = CREDIT_2000
+		credit_bought_sound_player.play()
 func _on_credit_5000_pressed():
 	reset_credit_hold()
 	print("credit_hold:",str(credit_hold))
 	if money.value>=5000:
 		money.value-=5000
 		credit_hold = CREDIT_5000
+		credit_bought_sound_player.play()
 func set_disabled(disabled:bool):
 	for button in bet_buttons_array:
 		button.disabled = disabled
@@ -316,7 +327,7 @@ func _on_bet_button_pressed(button_name: String):
 		bet_table[button_name] += credit_value
 		bet_buttons[button_name].text = "🪙"
 		credit_hold = CREDIT_NULL
-		print("Bet of %d placed on '%s'. New total for this bet: %d" % [credit_value, button_name, bet_table[button_name]])
+		bet_sound_player.play()
+		show_message("Bet of %d placed on '%s'. New total for this bet: %d" % [credit_value, button_name, bet_table[button_name]])
 	else:
-		# If the bet is too low, inform the user.
-		print("Bet failed: %d is less than the minimum %d for '%s'." % [credit_value, min_bet_required, button_name])
+		show_message("the minimum bet for '%s' is %d." % [button_name, min_bet_required])

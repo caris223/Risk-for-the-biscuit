@@ -1,16 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://ctwpn4k2ca5iq"]
+[gd_scene load_steps=4 format=3 uid="uid://ctwpn4k2ca5iq"]
 
 [ext_resource type="PackedScene" uid="uid://cndgs2fdiuld7" path="res://Scene/roulette_table.tscn" id="1_3rul3"]
 [ext_resource type="Script" uid="uid://cqulcaddbwkq6" path="res://Scene/roulette_machine.gd" id="1_c7c1j"]
-[ext_resource type="Texture2D" uid="uid://b5lu12y8ytvj1" path="res://assets/arabesque-1920x1080.png" id="2_bipny"]
 [ext_resource type="PackedScene" uid="uid://uojanktkd28k" path="res://Scene/roulette_wheel.tscn" id="2_c7c1j"]
 
 [node name="Roulette_machine" type="Node2D"]
 script = ExtResource("1_c7c1j")
-
-[node name="BackGround" type="Sprite2D" parent="."]
-position = Vector2(799, 443)
-texture = ExtResource("2_bipny")
 
 [node name="RouletteTable" parent="." instance=ExtResource("1_3rul3")]
 offset_left = 666.0

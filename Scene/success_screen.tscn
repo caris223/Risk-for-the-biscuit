@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://bjaf5o8nb4x3s"]
+
+[ext_resource type="PackedScene" uid="uid://mt54vb6qwt3m" path="res://Scene/cookie_emitter.tscn" id="1_6ncav"]
+[ext_resource type="Script" uid="uid://dhlfwnwf4qfha" path="res://Scene/success_screen.gd" id="1_iy0ap"]
+
+[node name="SuccessScreen" type="Node2D"]
+script = ExtResource("1_iy0ap")
+
+[node name="CookieEmitter" parent="." instance=ExtResource("1_6ncav")]
+position = Vector2(1697, 902)
+rotation = -0.386974
+
+[node name="CookieEmitter2" parent="." instance=ExtResource("1_6ncav")]
+position = Vector2(0.999996, 901)
+rotation = 0.443823
